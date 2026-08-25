@@ -1,0 +1,55 @@
+CREATE TABLE usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL,
+  senha_hash VARCHAR(255) NOT NULL,
+  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE gatos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  nome VARCHAR(60) NOT NULL,
+  raca VARCHAR(60),
+  sexo ENUM('M','F'),
+  data_nascimento DATE,
+  castrado BOOLEAN DEFAULT 0,
+  fto_url VARCHAR(255) DEFAULT NULL,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);
+
+CREATE TABLE vacinas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  gato_id INT NOT NULL,
+  nome VARCHAR(80) NOT NULL,
+  data_aplicacao DATE NOT NULL,
+  proxima_dose DATE,
+  FOREIGN KEY (gato_id) REFERENCES gatos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE pesos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  gato_id INT NOT NULL,
+  peso_kg DECIMAL(4,2) NOT NULL,
+  data_registro DATE NOT NULL,
+  FOREIGN KEY (gato_id) REFERENCES gatos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE lembretes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  gato_id INT NOT NULL,
+  titulo VARCHAR(100) NOT NULL,
+  data_hora DATETIME NOT NULL,
+  concluido BOOLEAN DEFAULT 0,
+  FOREIGN KEY (gato_id) REFERENCES gatos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE racao_log (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  gato_id INT NOT NULL,
+  item VARCHAR(100) NOT NULL,
+  quantidade VARCHAR(50),
+  data_registro DATE NOT NULL,
+  custo DECIMAL(6,2),
+  FOREIGN KEY (gato_id) REFERENCES gatos(id) ON DELETE CASCADE
+);
